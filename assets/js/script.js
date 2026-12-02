@@ -195,15 +195,23 @@ function showSkills(groups) {
 
 let projectsData = null;
 
+// a real link to a live site or a code repository ("#" and blanks don't count)
+const realLink = url => /^https?:\/\//.test((url || '').trim()) ? url.trim() : '';
+const hasLink = project => !!(realLink(project.links && project.links.view) || realLink(project.links && project.links.code));
+
 function showProjects(projects) {
     const en = currentLang === 'en';
     const projectsContainer = document.querySelector("#work .work-grid");
     projectsContainer.innerHTML = projects
         .filter(project => project.category != "android")
+        // projects with a live site or repository first; order within each group is kept
+        .sort((a, b) => hasLink(b) - hasLink(a))
         .slice(0, 9)
         .map((project, i) => {
             const name = (en && project.name_en) || project.name;
             const desc = (en && project.desc_en) || project.desc;
+            const view = realLink(project.links && project.links.view);
+            const code = realLink(project.links && project.links.code);
             return `
         <article class="work-card reveal">
             <div class="work-thumb">
@@ -213,8 +221,8 @@ function showProjects(projects) {
             <h3>${name}</h3>
             <p>${desc}</p>
             <div class="work-links">
-                <a href="${project.links.view}" target="_blank" rel="noopener"><i class="fas fa-eye"></i>${t('viewSite')}</a>
-                <a href="${project.links.code}" target="_blank" rel="noopener"><i class="fas fa-code"></i>${t('code')}</a>
+                ${view ? `<a href="${view}" target="_blank" rel="noopener"><i class="fas fa-eye"></i>${t('viewSite')}</a>` : ''}
+                ${code ? `<a href="${code}" target="_blank" rel="noopener"><i class="fas fa-code"></i>${t('code')}</a>` : ''}
             </div>
         </article>`;
         }).join("");

@@ -286,6 +286,9 @@ function wordMatcher(word) {
     return matcherCache.get(word);
 }
 
+// a real link to a live site or a code repository ("#" and blanks don't count)
+const realLink = url => /^https?:\/\//.test((url || '').trim()) ? url.trim() : '';
+
 function prepareProject(project, index) {
     const tags = String(project.category || '').split(/\s+/).filter(Boolean);
     const categories = CATEGORIES.filter(c => c.tags.some(tag => tags.includes(tag))).map(c => c.id);
@@ -297,7 +300,8 @@ function prepareProject(project, index) {
         ...INDUSTRIES.filter(i => industries.includes(i.id)).flatMap(i => [i.ja, i.en]),
         project.links && project.links.view,
     ].join(' '));
-    return { ...project, index, tags, categories, industries, haystack };
+    const hasLink = !!(realLink(project.links && project.links.view) || realLink(project.links && project.links.code));
+    return { ...project, index, tags, categories, industries, haystack, hasLink };
 }
 
 const matchesQuery = (project, terms) =>
@@ -401,8 +405,8 @@ function cardHTML(project, i, terms) {
     const desc = (en && project.desc_en) || project.desc;
     const category = CATEGORIES.find(c => project.categories.includes(c.id));
     const industries = INDUSTRIES.filter(i => project.industries.includes(i.id)).map(label);
-    const view = project.links && project.links.view;
-    const code = project.links && project.links.code;
+    const view = realLink(project.links && project.links.view);
+    const code = realLink(project.links && project.links.code);
     const tags = [...new Set(project.tags.map(tagLabel))].map(text => {
         return `<li><button type="button" class="work-tag" data-query="${escapeHTML(text)}"
             aria-label="${escapeHTML(t('tagSearch')(text))}">${escapeHTML(text)}</button></li>`;
@@ -554,7 +558,8 @@ searchInput.value = state.query;
 fetch('/projects/projects.json')
     .then(res => res.json())
     .then(data => {
-        projects = data.map(prepareProject);
+        // projects with a live site or repository first; order within each group is kept
+        projects = data.map(prepareProject).sort((a, b) => b.hasLink - a.hasLink);
         renderSuggestions();
         render();
     })
