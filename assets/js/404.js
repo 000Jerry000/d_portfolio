@@ -6,7 +6,7 @@ $(document).ready(function(){
     });
 });
 
-// diTakehiro developer mode
+// block developer-tool shortcuts
 document.onkeydown = function(e) {
   if(e.keyCode == 123) {
      return false;

@@ -58,7 +58,7 @@ observeReveal();
 // ===== language (ja / en) =====
 const I18N = {
     ja: {
-        title: "Portfolio | 土井　健広 | Doi Takehiro",
+        title: "Portfolio | オーロラDev | フルスタック・AIエンジニア",
         awayTitle: "Come Back To Portfolio",
         roles: ["フロントエンドエンジニア", "バックエンドエンジニア", "AIエンジニア", "アプリ開発者", "Webエンジニア"],
         viewSite: "サイトを見る",
@@ -68,7 +68,7 @@ const I18N = {
         failed: "送信に失敗しました。お手数ですがライブチャットからご連絡ください。",
     },
     en: {
-        title: "Portfolio | Takehiro Doi | Full-Stack & AI Engineer",
+        title: "Portfolio | AuroraDev | Full-Stack & AI Engineer",
         awayTitle: "Come Back To Portfolio",
         roles: ["a front-end engineer", "a back-end engineer", "an AI engineer", "an Android app developer", "a web engineer"],
         viewSite: "Visit site",

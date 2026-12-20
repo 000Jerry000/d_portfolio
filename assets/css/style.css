@@ -100,6 +100,16 @@ ol {
   font-size: 22px;
 }
 
+/* single-character seal (光) */
+.hanko-solo {
+  font-size: 24px;
+  letter-spacing: 0;
+}
+
+.hanko-lg.hanko-solo {
+  font-size: 36px;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -1412,6 +1422,9 @@ ol {
   color: var(--washi);
   letter-spacing: 0.1em;
   margin-bottom: 12px;
+  /* Japanese breaks only at the <wbr> phrase boundaries */
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 .footer h4 {
