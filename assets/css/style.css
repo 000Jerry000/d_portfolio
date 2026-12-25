@@ -752,7 +752,7 @@ ol {
 
 .about-photo {
   position: relative;
-  max-width: 400px;
+  max-width: 368px; /* native width of the avatar image */
   margin: 0 auto;
   width: 100%;
 }
@@ -1269,6 +1269,25 @@ ol {
   margin-bottom: 32px;
 }
 
+.contact-photo {
+  margin-bottom: 20px;
+}
+
+.contact-photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  filter: saturate(.85);
+}
+
+.contact-photo figcaption {
+  margin-top: 10px;
+  font-family: var(--f-mincho);
+  font-size: 14px;
+  color: var(--sumi-soft);
+}
+
 .contact-list li {
   display: flex;
   align-items: center;
@@ -1603,17 +1622,28 @@ ol {
   background: var(--shu-deep);
 }
 
-/* label is collapsed to zero width and slides out on hover / keyboard focus */
+.chat-launcher-seal img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+/* spinner: only while waiting for Tawk */
+.chat-launcher-seal i {
+  display: none;
+}
+
 /* waiting for Tawk to finish loading after a click */
 #chat-launcher.is-loading {
   cursor: progress;
 }
 
-#chat-launcher.is-loading .chat-launcher-seal i::before {
-  content: "\f110"; /* fa-spinner */
+#chat-launcher.is-loading .chat-launcher-seal img {
+  display: none;
 }
 
 #chat-launcher.is-loading .chat-launcher-seal i {
+  display: block;
   animation: chat-launcher-spin 1s linear infinite;
 }
 
@@ -1623,6 +1653,7 @@ ol {
   }
 }
 
+/* label is collapsed to zero width and slides out on hover / keyboard focus */
 .chat-launcher-text {
   display: grid;
   grid-template-columns: minmax(0, 0fr);
@@ -1973,6 +2004,11 @@ html[lang="en"] .about-text {
   .chat-launcher-seal {
     width: 46px;
     height: 46px;
+  }
+
+  .chat-launcher-seal img {
+    width: 36px;
+    height: 36px;
   }
 
   .chat-launcher-text {

@@ -155,7 +155,7 @@ document.addEventListener('visibilitychange', function () {
         favicon.setAttribute("href", "assets/images/favicon.svg");
     } else {
         document.title = t('awayTitle');
-        favicon.setAttribute("href", "assets/images/favhand.webp");
+        favicon.setAttribute("href", "assets/images/avatar-face.webp");
     }
 });
 

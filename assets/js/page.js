@@ -118,7 +118,7 @@ document.addEventListener('visibilitychange', function () {
         favicon.setAttribute('href', '/assets/images/favicon.svg');
     } else {
         document.title = 'Come Back To Portfolio';
-        favicon.setAttribute('href', '/assets/images/favhand.webp');
+        favicon.setAttribute('href', '/assets/images/avatar-face.webp');
     }
 });
 

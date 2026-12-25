@@ -503,3 +503,36 @@
     width: 100%;
   }
 }
+
+/* ---------- avatar in the page heading ---------- */
+
+/* sits in the middle of the faint ring drawn by .page-hero::before */
+.career-avatar {
+  position: absolute;
+  right: calc(var(--gutter) - 60px);
+  top: calc(var(--header-h) + 10px);
+  width: clamp(240px, 32vw, 420px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+
+.career-avatar img {
+  width: 62%;
+  height: auto;
+  border-radius: 50%; /* also hides the dark corners of the source image */
+  outline: 1px solid var(--shu);
+  outline-offset: 7px;
+}
+
+@media (max-width: 960px) {
+  .career-avatar {
+    position: static;
+    width: 150px;
+    margin: 32px 0 0 8px;
+  }
+
+  .career-avatar img {
+    width: 100%;
+  }
+}

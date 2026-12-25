@@ -10,6 +10,18 @@
   <meta name="description"
     content="フルスタック・AIエンジニア オーロラDevのポートフォリオ。Webサイト制作、Webアプリケーション開発、AI活用、アプリ開発をワンストップで承ります。"
     data-en="Portfolio of AuroraDev, full-stack and AI engineer. Websites, web applications, AI solutions and Android apps — handled end to end." />
+  <!-- link preview (LINE, X, Slack …) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="オーロラDev | AuroraDev">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:url" content="https://d-po.vercel.app/">
+  <meta property="og:title" content="Portfolio | オーロラDev | フルスタック・AIエンジニア">
+  <meta property="og:description" content="フルスタック・AIエンジニア オーロラDevのポートフォリオ。Webサイト制作、Webアプリケーション開発、AI活用、アプリ開発をワンストップで承ります。">
+  <meta property="og:image" content="https://d-po.vercel.app/assets/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="船のデッキで両手を振るオーロラDevのアバター">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="alternate" hreflang="ja" href="https://d-po.vercel.app/?lang=ja" />
   <link rel="alternate" hreflang="en" href="https://d-po.vercel.app/?lang=en" />
   <!-- Fonts -->
@@ -143,9 +155,9 @@
 
       <div class="about-row">
         <figure class="about-photo reveal">
-          <img draggable="false" src="./assets/images/profile-illustration.svg" width="400" height="500"
-            alt="オーロラが見える丸窓の前で、ノートPCに向かって作業する後ろ姿のイラスト"
-            data-en-alt="Illustration of me from behind, working on a laptop in front of a round window with an aurora outside">
+          <img draggable="false" src="./assets/images/profile-avatar.webp" width="368" height="460"
+            alt="船のデッキで両手を振って挨拶するオーロラDevのアバター"
+            data-en-alt="AuroraDev's avatar waving hello with both hands on a ship's deck">
         </figure>
 
         <div class="about-body">
@@ -399,6 +411,11 @@
         <div class="contact-info reveal">
           <p class="contact-lead"
             data-en="If there's anything I can help with<br>on your website or application,<br>please feel free to get in touch.">Webサイトやアプリケーション開発に関して、<br>お力になれることがございましたら、<br>ぜひお気軽にご相談ください。</p>
+          <figure class="contact-photo">
+            <img draggable="false" src="./assets/images/contact-coffee.webp" width="1000" height="523" loading="lazy"
+              alt="木のテーブルに置かれた一杯のコーヒー" data-en-alt="A cup of black coffee on a wooden table">
+            <figcaption data-en="Let's talk it over, coffee in hand.">コーヒーでも飲みながら、お話ししましょう。</figcaption>
+          </figure>
           <ul class="contact-list">
             <li><i class="fas fa-map-marker-alt"></i><span data-en="Japan">日本</span></li>
             <li><i class="fas fa-comments"></i><span data-en="Live chat is also available">ライブチャットでもご相談いただけます</span></li>
@@ -472,7 +489,7 @@
 
   <!-- live chat launcher (opens the Tawk.to window; its own bubble is hidden) -->
   <button type="button" id="chat-launcher" aria-label="ライブチャットで相談する" data-en-aria-label="Chat with me" hidden>
-    <span class="chat-launcher-seal" aria-hidden="true"><i class="fas fa-comment-dots"></i></span>
+    <span class="chat-launcher-seal" aria-hidden="true"><img src="./assets/images/avatar-face.webp" width="40" height="40" alt=""><i class="fas fa-spinner"></i></span>
     <span class="chat-launcher-text">
       <span class="chat-launcher-label">
         <span data-en="Chat">ご相談</span>
